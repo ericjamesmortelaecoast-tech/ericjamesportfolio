@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Barangay Care (Enhanced Admin Panel)</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen text-gray-800 flex flex-col">
+  <div class="container mx-auto px-4 py-8 sm:py-12 flex-grow">
+
+    <div class="max-w-md mx-auto">
+        <h1 class="text-3xl font-bold text-indigo-800 mb-6 text-center">Barangay Care</h1>
+
+        <div id="auth-container" class="bg-white rounded-xl shadow-lg p-6 sm:p-8">
+            
+            <div id="login-section">
+                <h2 class="text-2xl font-semibold text-indigo-700 mb-4 text-center">Login</h2>
+                <form id="login-form" class="space-y-4">
+                    <input id="username" type="text" placeholder="Username" required class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                    <input id="password" type="password" placeholder="Password" required class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                    <button type="submit" class="w-full bg-indigo-600 text-white py-3 rounded hover:bg-indigo-700 transition"> Login </button>
+                    <p id="error-msg" class="text-red-600 text-sm mt-2 hidden text-center">Invalid username or password</p>
+                </form>
+                <p class="text-center mt-4 text-sm">
+                    Don't have an account? 
+                    <button id="show-signup-btn" class="text-indigo-600 font-medium hover:underline">Sign Up</button>
+                </p>
+            </div>
+
+            <div id="signup-section" class="hidden">
+                <h2 class="text-2xl font-semibold text-indigo-700 mb-4 text-center">Sign Up (Patient)</h2>
+                <form id="signup-form" class="space-y-4">
+                    <input id="signup-username" type="text" placeholder="New Username" required class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                    <input id="signup-password" type="password" placeholder="New Password" required class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                    <button type="submit" class="w-full bg-green-600 text-white py-3 rounded hover:bg-green-700 transition"> Create Account </button>
+                    <p id="signup-msg" class="text-sm mt-2 hidden text-center"></p>
+                </form>
+                <p class="text-center mt-4 text-sm">
+                    Already have an account? 
+                    <button id="show-login-btn" class="text-indigo-600 font-medium hover:underline">Login</button>
+                </p>
+            </div>
+        </div>
+    </div>
+
+
+        <div id="user-dashboard" class="hidden max-w-7xl mx-auto bg-white rounded-xl shadow-lg flex flex-col md:flex-row min-h-[600px]">
+      <nav class="md:w-60 bg-indigo-100 p-6 flex flex-col text-indigo-900 font-semibold rounded-t-xl md:rounded-l-xl md:rounded-t-none">
+        <h2 class="text-2xl font-bold mb-8">Barangay Care</h2>
+        <button data-section="assistance" class="user-sidebar-btn py-2 px-4 rounded hover:bg-indigo-300 transition">Request Assistance</button>
+        <button data-section="announcements" class="user-sidebar-btn py-2 px-4 rounded hover:bg-indigo-300 transition">Announcements</button>
+        <button data-section="contact" class="user-sidebar-btn py-2 px-4 rounded hover:bg-indigo-300 transition">Contact Info</button>
+        <button data-section="map" class="user-sidebar-btn py-2 px-4 rounded hover:bg-indigo-300 transition">Map</button>
+        <button id="user-logout-btn" class="mt-auto py-2 px-4 bg-red-500 text-white rounded hover:bg-red-600 transition">Logout</button>
+      </nav>
+      <main class="flex-1 p-8 overflow-auto">
+                <section id="user-section-assistance" class="user-dashboard-section">
+          <h2 class="text-xl sm:text-2xl font-semibold mb-4">Request Assistance</h2>
+          <form id="user-assistance-form" class="space-y-4 max-w-lg">
+            <input name="name" placeholder="Name" required class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <input name="contact" type="tel" placeholder="Contact Number" required class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <textarea name="address" placeholder="Address" rows="2" required class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+            <select name="requestType" required class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="">Select Request Type</option>
+              <option>Medical Assistance</option>
+              <option>Food Delivery</option>
+              <option>Home Visit</option>
+              <option>Emergency SOS</option>
+            </select>
+            <textarea name="details" placeholder="Details" rows="3" class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+            <button type="submit" class="w-full bg-indigo-600 text-white py-3 rounded hover:bg-indigo-700 transition"> Send Request </button>
+          </form>
+          <p id="user-assistance-msg" class="mt-4 text-green-600 font-semibold hidden"></p>
+          <div id="user-request-history" class="mt-6 pt-4 border-t border-gray-200 space-y-3">
+              <h3 class="text-lg font-semibold border-b pb-1 mb-2">Your Recent Requests</h3>
+              </div>
+                  </section>
+
+                <section id="user-section-announcements" class="user-dashboard-section hidden">
+          <h2 class="text-xl sm:text-2xl font-semibold mb-4">Recent Announcements</h2>
+          <div id="user-announcements-list" class="space-y-3 text-sm max-w-lg">
+            <div class="p-4 bg-green-50 border-l-4 border-green-400 rounded"> Free medical check-up this Friday. </div>
+            <div class="p-4 bg-blue-50 border-l-4 border-blue-400 rounded"> New benefits available. Visit admin. </div>
+          </div>
+        </section>
+
+                <section id="user-section-contact" class="user-dashboard-section hidden">
+          <h2 class="text-xl sm:text-2xl font-semibold mb-4 text-center">Contact Us</h2>
+          <div class="flex flex-col md:flex-row justify-center items-center gap-8 text-sm text-gray-700 max-w-4xl mx-auto mb-8">
+            <div class="text-center">
+              <p class="font-medium mb-1">Call Us</p>
+              <a href="tel:09123456789" class="text-indigo-600 hover:underline">📞 09127958085</a>
+            </div>
+            <div class="text-center">
+              <p class="font-medium mb-1">WhatsApp</p>
+              <a href="https://wa.me/639123456789" target="_blank" class="text-green-600 hover:underline">💬 WhatsApp</a>
+            </div>
+            <div class="text-center">
+              <p class="font-medium mb-1">Email Us</p>
+              <a href="mailto:barangaycare@example.com" class="text-blue-600 hover:underline">📧 barangaycare.com</a>
+            </div>
+          </div>
+        </section>
+
+                <section id="user-section-map" class="user-dashboard-section hidden text-center max-w-4xl mx-auto">
+          <h2 class="text-xl sm:text-2xl font-semibold mb-4">Visit Us</h2>
+          <p class="mb-4 text-gray-700">📍 Barangay Libsong, Sta. Maria, Pangasinan 2440</p>
+          <div class="w-full h-64 rounded-md border overflow-hidden">
+            <iframe class="w-full h-full" src="https://www.google.com/maps?q=Barangay+Libsong+Sta+Maria+Pangasinan+2440&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </section>
+      </main>
+    </div>
+
+        <div id="admin-dashboard" class="hidden max-w-7xl mx-auto bg-white rounded-xl shadow-lg flex flex-col md:flex-row min-h-[600px]">
+      <nav class="md:w-60 bg-indigo-200 p-6 flex flex-col text-indigo-900 font-semibold rounded-t-xl md:rounded-l-xl md:rounded-t-none">
+        <h2 class="text-2xl font-bold mb-8">Admin Panel</h2>
+        <button data-admin-section="view-requests" class="admin-sidebar-btn py-2 px-4 rounded hover:bg-indigo-300 transition"> View Requests </button>
+        <button data-admin-section="view-notifications" class="admin-sidebar-btn py-2 px-4 rounded hover:bg-indigo-300 transition"> Notifications </button>
+        <button data-admin-section="manage-announcements" class="admin-sidebar-btn py-2 px-4 rounded hover:bg-indigo-300 transition"> Manage Announcements </button>
+        <button data-admin-section="manage-users" class="admin-sidebar-btn py-2 px-4 rounded hover:bg-indigo-300 transition"> Manage Users </button>
+        <button data-admin-section="view-logs" class="admin-sidebar-btn py-2 px-4 rounded hover:bg-indigo-300 transition"> System Logs </button>
+        <button id="admin-logout-btn" class="mt-auto py-2 px-4 bg-red-600 text-white rounded hover:bg-red-700 transition"> Logout Admin </button>
+      </nav>
+
+      <main class="flex-1 p-8 overflow-auto">
+                <section id="admin-section-view-requests" class="admin-dashboard-section">
+          <h2 class="text-xl sm:text-2xl font-semibold mb-4">Submitted Assistance Requests</h2>
+          <div id="requests-list" class="space-y-4">
+            <p>No requests yet.</p>
+          </div>
+        </section>
+        
+        <section id="admin-section-view-notifications" class="admin-dashboard-section hidden">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl sm:text-2xl font-semibold">Admin Notifications</h2>
+                <button id="clear-notifications" class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600">Clear All</button>
+            </div>
+            <div id="notifications-list" class="space-y-3 max-h-96 overflow-y-auto">
+                <p>No new notifications.</p>
+            </div>
+        </section>
+
+
+                <section id="admin-section-manage-announcements" class="admin-dashboard-section hidden">
+          <h2 class="text-xl sm:text-2xl font-semibold mb-4">Manage Announcements</h2>
+          <form id="announcement-form" class="space-y-4 max-w-md">
+            <input name="announcement" type="text" placeholder="New announcement" required class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <button type="submit" class="w-full bg-indigo-600 text-white py-3 rounded hover:bg-indigo-700 transition"> Add Announcement </button>
+          </form>
+          <div id="announcements-list" class="mt-6 space-y-2 text-sm">
+            <p>No announcements yet.</p>
+          </div>
+        </section>
+
+                <section id="admin-section-manage-users" class="admin-dashboard-section hidden">
+          <h2 class="text-xl sm:text-2xl font-semibold mb-4">Patient & User Accounts</h2>
+          <input id="user-search" type="text" placeholder="Search users..." class="w-full p-2 border border-gray-300 rounded mb-4 focus:outline-none focus:ring-2 focus:ring-indigo-500"/>
+          <div id="users-list" class="space-y-4"></div>
+        </section>
+
+                <section id="admin-section-view-logs" class="admin-dashboard-section hidden">
+          <div class="flex justify-between items-center mb-4">
+            <h2 class="text-xl sm:text-2xl font-semibold">System Activity Logs</h2>
+            <button id="clear-logs" class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600">Clear Logs</button>
+          </div>
+          <div id="logs-list" class="space-y-2 max-h-96 overflow-y-auto">
+            <p>No logs yet.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+    <footer class="text-center mt-8 mb-4 text-gray-500 text-sm">
+    Barangay Care © 2025 | Empowering Seniors and PWDs with Technology
+  </footer>
+
+  <script>
+    // USERS
+    let users = [
+      { id: 1, username: "ejay", password: "1234", is_patient: true, is_active: true },
+      { id: 2, username: "paran", password: "pwd123", is_patient: true, is_active: true },
+      { id: 3, username: "juan", password: "juanpass", is_patient: true, is_active: true },
+      { id: 4, username: "admin", password: "admin123", is_patient: false, is_active: true }
+    ];
+
+    const requests = [];
+    const announcements = [];
+    const systemLogs = [];
+    // Notifications array
+    const notifications = []; 
+    let currentUser = null;
+
+    function logAction(action) {
+      const log = { message: action, timestamp: new Date().toLocaleString() };
+      systemLogs.unshift(log);
+      refreshLogs();
+    }
+
+    // Function to push notifications
+    function pushNotification(message) {
+        notifications.unshift({
+            message: message,
+            timestamp: new Date().toLocaleString()
+        });
+        renderNotifications();
+    }
+
+
+    // --- AUTHENTICATION & TOGGLE ---
+    const loginForm = document.getElementById("login-form");
+    const usernameInput = document.getElementById("username");
+    const passwordInput = document.getElementById("password");
+    const loginSection = document.getElementById("login-section");
+    const signupSection = document.getElementById("signup-section");
+    const showSignupBtn = document.getElementById("show-signup-btn");
+    const showLoginBtn = document.getElementById("show-login-btn");
+    const userDashboard = document.getElementById("user-dashboard");
+    const adminDashboard = document.getElementById("admin-dashboard");
+    const errorMsg = document.getElementById("error-msg");
+
+    // Toggle between Login and Sign Up
+    showSignupBtn.addEventListener('click', () => {
+        loginSection.classList.add('hidden');
+        signupSection.classList.remove('hidden');
+        errorMsg.classList.add('hidden');
+    });
+
+    showLoginBtn.addEventListener('click', () => {
+        signupSection.classList.add('hidden');
+        loginSection.classList.remove('hidden');
+        document.getElementById("signup-msg").classList.add('hidden');
+    });
+
+    // LOGIN
+    loginForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+      const username = usernameInput.value.trim();
+      const password = passwordInput.value.trim();
+
+      const user = users.find(u => u.username === username && u.password === password && u.is_active);
+      if(user) {
+        errorMsg.classList.add("hidden");
+        loginSection.parentElement.classList.add("hidden"); // Hide auth container
+        currentUser = user;
+
+        if(user.username === "admin") {
+          adminDashboard.classList.remove("hidden");
+          showAdminSection("view-requests");
+          highlightAdminBtn(document.querySelector('[data-admin-section="view-requests"]'));
+          logAction(`Admin logged in`);
+        } else {
+          userDashboard.classList.remove("hidden");
+          showUserSection("assistance");
+          highlightUserBtn(document.querySelector('[data-section="assistance"]'));
+          logAction(`User "${username}" logged in`);
+          // Show user requests on login
+          refreshUserRequests();
+        }
+      } else {
+        errorMsg.classList.remove("hidden");
+      }
+    });
+
+    // SIGN UP
+    const signupForm = document.getElementById("signup-form");
+    const signupUsernameInput = document.getElementById("signup-username");
+    const signupPasswordInput = document.getElementById("signup-password");
+    const signupMsg = document.getElementById("signup-msg");
+
+    signupForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const username = signupUsernameInput.value.trim();
+        const password = signupPasswordInput.value.trim();
+
+        if (users.find(u => u.username === username)) {
+            signupMsg.textContent = "Username already exists. Please choose a different one.";
+            signupMsg.className = "text-red-600 text-sm mt-2 text-center";
+            signupMsg.classList.remove('hidden');
+            return;
+        }
+
+        const newUser = {
+            id: users.length + 1,
+            username: username,
+            password: password,
+            is_patient: true, // New users are patients by default
+            is_active: true
+        };
+
+        users.push(newUser);
+        signupMsg.textContent = "Account created successfully! You can now log in.";
+        signupMsg.className = "text-green-600 text-sm mt-2 text-center";
+        signupMsg.classList.remove('hidden');
+        signupForm.reset();
+        logAction(`New patient account created: "${username}"`);
+        renderUsers(); // Update admin user list
+    });
+
+    // --- NAVIGATION AND OTHER FUNCTIONS ---
+    const userSidebarButtons = document.querySelectorAll(".user-sidebar-btn");
+    userSidebarButtons.forEach(btn => btn.addEventListener("click", () => {
+      showUserSection(btn.getAttribute("data-section"));
+      highlightUserBtn(btn);
+    }));
+    function showUserSection(sectionId) {
+      document.querySelectorAll(".user-dashboard-section").forEach(s => s.classList.add("hidden"));
+      const active = document.getElementById("user-section-" + sectionId);
+      if(active) active.classList.remove("hidden");
+      // Refresh user requests when viewing assistance section
+      if(sectionId === 'assistance') refreshUserRequests();
+    }
+    function highlightUserBtn(btn) {
+      userSidebarButtons.forEach(b => b.classList.remove("bg-indigo-300"));
+      btn.classList.add("bg-indigo-300");
+    }
+    document.getElementById("user-logout-btn").addEventListener("click", () => {
+      userDashboard.classList.add("hidden");
+      loginSection.parentElement.classList.remove("hidden"); // Show auth container
+      loginSection.classList.remove("hidden");
+      signupSection.classList.add("hidden");
+      loginForm.reset();
+      errorMsg.classList.add("hidden");
+      currentUser = null;
+    });
+
+    const adminSidebarButtons = document.querySelectorAll(".admin-sidebar-btn");
+    adminSidebarButtons.forEach(btn => btn.addEventListener("click", () => {
+      showAdminSection(btn.getAttribute("data-admin-section"));
+      highlightAdminBtn(btn);
+    }));
+    function showAdminSection(sectionId) {
+      document.querySelectorAll(".admin-dashboard-section").forEach(s => s.classList.add("hidden"));
+      const active = document.getElementById("admin-section-" + sectionId);
+      if(active) active.classList.remove("hidden");
+      // Call render function for new notification section
+      if(sectionId === 'view-notifications') renderNotifications();
+    }
+    function highlightAdminBtn(btn) {
+      adminSidebarButtons.forEach(b => b.classList.remove("bg-indigo-300"));
+      btn.classList.add("bg-indigo-300");
+    }
+    document.getElementById("admin-logout-btn").addEventListener("click", () => {
+      adminDashboard.classList.add("hidden");
+      loginSection.parentElement.classList.remove("hidden"); // Show auth container
+      loginSection.classList.remove("hidden");
+      signupSection.classList.add("hidden");
+      loginForm.reset();
+      errorMsg.classList.add("hidden");
+      currentUser = null;
+    });
+
+    // ASSISTANCE REQUESTS
+    const userAssistanceForm = document.getElementById("user-assistance-form");
+    const userAssistanceMsg = document.getElementById("user-assistance-msg");
+    userAssistanceForm.addEventListener("submit", e => {
+      e.preventDefault();
+      const formData = new FormData(userAssistanceForm);
+      const request = {
+          // Request ID and username to track
+          id: requests.length + 1,
+          username: currentUser ? currentUser.username : 'Guest', 
+        name: formData.get("name"),
+        contact: formData.get("contact"),
+        address: formData.get("address"),
+        type: formData.get("requestType"),
+        details: formData.get("details"),
+        timestamp: new Date().toLocaleString(),
+        resolved: false,
+        received: false // received status for patient
+      };
+      requests.push(request);
+      userAssistanceMsg.textContent = "Request submitted successfully.";
+      userAssistanceMsg.classList.remove("hidden");
+      userAssistanceForm.reset();
+      refreshAdminRequests();
+      // Refresh user requests to show history
+      refreshUserRequests();
+      if(currentUser) logAction(`Assistance request submitted by ${currentUser.username}`);
+      pushNotification(`NEW REQUEST: ${request.username} needs ${request.type}`);
+    });
+
+    // User Request Status Section
+    function refreshUserRequests() {
+      // Check if user is logged in and is a patient
+      if(!currentUser || !currentUser.is_patient) return;
+      
+      const historyList = document.getElementById("user-request-history");
+      if (!historyList) return; 
+
+      const userRequests = requests.filter(r => r.username === currentUser.username).reverse(); // Show newest first
+      
+      historyList.innerHTML = userRequests.length === 0 ? "<p class='text-gray-500'>No recent requests found.</p>" : "";
+
+      userRequests.forEach(req => {
+        const statusText = req.received ? 'Received and Completed' : (req.resolved ? 'Ready for Pickup/Delivery' : 'Pending Review');
+        const statusClass = req.received ? 'text-blue-600' : (req.resolved ? 'text-green-600' : 'text-red-600');
+
+        const div = document.createElement("div");
+        div.className = "p-3 bg-white border-l-4 rounded shadow-sm " + (req.received ? 'border-blue-500' : (req.resolved ? 'border-green-500' : 'border-red-500'));
+        
+        div.innerHTML = `
+          <p><strong>Type:</strong> ${req.type}</p>
+          <p><strong>Details:</strong> ${req.details.substring(0, 50)}...</p>
+          <p><strong>Status:</strong> <span class="${statusClass}">${statusText}</span></p>
+          <p class="text-xs text-gray-500">Submitted: ${req.timestamp}</p>
+          ${req.resolved && !req.received ? 
+            `<button data-id="${req.id}" class="receive-confirm-btn mt-2 bg-indigo-600 text-white px-3 py-1 rounded text-sm hover:bg-indigo-700">✅ Confirm Received</button>` 
+            : ''}
+        `;
+        historyList.appendChild(div);
+
+        const confirmBtn = div.querySelector(".receive-confirm-btn");
+        if(confirmBtn) {
+          confirmBtn.addEventListener('click', () => {
+            req.received = true;
+            refreshUserRequests();
+            refreshAdminRequests(); // Update admin view to show status
+            logAction(`User ${req.username} confirmed receipt of request #${req.id}`);
+            // Notification for Admin
+            pushNotification(`CONFIRMED: ${req.username} confirmed receiving ${req.type} (Request #${req.id}).`);
+          });
+        }
+      });
+    }
+
+    function refreshAdminRequests() {
+      const list = document.getElementById("requests-list");
+      if(!list) return;
+      list.innerHTML = "";
+      if(requests.length === 0) list.innerHTML = "<p>No requests yet.</p>";
+      else {
+        requests.forEach((req, idx) => {
+          const div = document.createElement("div");
+          div.className = "border p-3 rounded bg-gray-50 flex justify-between items-start";
+          div.innerHTML = `
+            <div>
+              <strong>#${req.id}</strong> - ${req.timestamp} <br>
+              <strong>Name:</strong> ${req.name} (User: ${req.username}) <br>
+              <strong>Contact:</strong> ${req.contact} <br>
+              <strong>Address:</strong> ${req.address} <br>
+              <strong>Type:</strong> ${req.type} <br>
+              <strong>Details:</strong> ${req.details} <br>
+              <strong>Status:</strong> ${req.resolved ? '<span class="text-green-600">Resolved</span>' : '<span class="text-red-600">Pending</span>'}
+              ${req.received ? '<span class="text-blue-600"> (Received by Patient)</span>' : ''}
+            </div>
+            <div class="space-y-2">
+              ${!req.resolved ? `<button class="resolve-btn bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600">Resolve</button>` : `<button class="unresolve-btn bg-yellow-500 text-white px-3 py-1 rounded hover:bg-yellow-600">Unresolve</button>`}
+              <button class="delete-btn bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600">Delete</button>
+            </div>
+          `;
+          list.appendChild(div);
+
+          const resolveBtn = div.querySelector(".resolve-btn");
+          if(resolveBtn) resolveBtn.addEventListener("click", () => {
+            req.resolved = true;
+            req.received = false; // Reset received status when resolved
+            refreshAdminRequests();
+            if (currentUser && currentUser.is_patient) refreshUserRequests(); // Update user view
+            logAction(`Request #${req.id} marked as resolved`);
+            pushNotification(`RESOLVED: Request #${req.id} (${req.type}) is now ready to be received.`);
+          });
+          
+          const unresolveBtn = div.querySelector(".unresolve-btn");
+          if(unresolveBtn) unresolveBtn.addEventListener("click", () => {
+            req.resolved = false;
+            req.received = false;
+            refreshAdminRequests();
+            if (currentUser && currentUser.is_patient) refreshUserRequests(); // Update user view
+            logAction(`Request #${req.id} reverted to pending`);
+          });
+
+          div.querySelector(".delete-btn").addEventListener("click", () => {
+            requests.splice(idx, 1);
+            refreshAdminRequests();
+            if (currentUser && currentUser.is_patient) refreshUserRequests(); // Update user view
+            logAction(`Request #${req.id} deleted`);
+          });
+        });
+      }
+    }
+
+    // ANNOUNCEMENTS
+    const announcementForm = document.getElementById("announcement-form");
+    const announcementsList = document.getElementById("announcements-list");
+    const userAnnouncementsList = document.getElementById("user-announcements-list");
+
+    function renderAnnouncements() {
+      announcementsList.innerHTML = "";
+      userAnnouncementsList.innerHTML = "";
+      if(announcements.length === 0) {
+        announcementsList.innerHTML = "<p>No announcements yet.</p>";
+        userAnnouncementsList.innerHTML = "<div class='p-4 bg-gray-100 border-l-4 border-gray-400 rounded'>No recent announcements.</div>";
+      }
+      announcements.forEach((a, idx) => {
+        const div = document.createElement("div");
+        div.className = "border-l-4 border-blue-500 bg-blue-50 p-3 rounded flex justify-between items-center";
+        div.innerHTML = `<span>${a}</span> <button class="delete-announcement-btn bg-red-500 text-white px-2 py-1 rounded hover:bg-red-600">Delete</button>`;
+        announcementsList.appendChild(div);
+        const deleteBtn = div.querySelector(".delete-announcement-btn");
+        deleteBtn.addEventListener("click", () => {
+          announcements.splice(idx, 1);
+          renderAnnouncements();
+          logAction(`Announcement "${a}" deleted`);
+        });
+
+        const userDiv = document.createElement("div");
+        userDiv.className = "p-4 bg-blue-50 border-l-4 border-blue-400 rounded text-sm";
+        userDiv.textContent = a;
+        userAnnouncementsList.appendChild(userDiv);
+      });
+    }
+
+    announcementForm.addEventListener("submit", e => {
+      e.preventDefault();
+      const value = new FormData(announcementForm).get("announcement");
+      announcements.unshift(value);
+      renderAnnouncements();
+      announcementForm.reset();
+      logAction(`Announcement "${value}" added`);
+    });
+
+    // USER MANAGEMENT
+    const usersList = document.getElementById("users-list");
+    const userSearch = document.getElementById("user-search");
+
+    function renderUsers(search="") {
+      usersList.innerHTML = "";
+      const filtered = users.filter(u => u.username.toLowerCase().includes(search.toLowerCase()) && u.username !== "admin");
+      if(filtered.length === 0) usersList.innerHTML = "<p>No users found.</p>";
+      filtered.forEach(u => {
+        const div = document.createElement("div");
+        div.className = "border p-3 rounded flex justify-between items-center bg-gray-50";
+        div.innerHTML = `
+          <span>${u.username} ${u.is_patient ? "(Patient)" : ""}</span>
+          <button class="toggle-active-btn px-3 py-1 rounded ${u.is_active ? 'bg-red-500 text-white hover:bg-red-600' : 'bg-green-500 text-white hover:bg-green-600'}">
+            ${u.is_active ? 'Deactivate' : 'Activate'}
+          </button>
+        `;
+        usersList.appendChild(div);
+        div.querySelector(".toggle-active-btn").addEventListener("click", () => {
+          u.is_active = !u.is_active;
+          renderUsers(search);
+          logAction(`User "${u.username}" ${u.is_active ? 'activated' : 'deactivated'}`);
+        });
+      });
+    }
+
+    userSearch.addEventListener("input", () => renderUsers(userSearch.value));
+
+    // SYSTEM LOGS
+    const logsList = document.getElementById("logs-list");
+    const clearLogsBtn = document.getElementById("clear-logs");
+
+    function refreshLogs() {
+      if(!logsList) return;
+      logsList.innerHTML = "";
+      if(systemLogs.length === 0) logsList.innerHTML = "<p>No logs yet.</p>";
+      else {
+        systemLogs.forEach((log, idx) => {
+          const div = document.createElement("div");
+          div.className = "border-b py-1 text-sm text-gray-700";
+          div.textContent = `${log.timestamp}: ${log.message}`;
+          logsList.appendChild(div);
+        });
+      }
+    }
+
+    clearLogsBtn.addEventListener("click", () => {
+      if(confirm("Are you sure you want to clear all logs?")) {
+        systemLogs.length = 0;
+        refreshLogs();
+      }
+    });
+
+    // Notification Rendering and Clearing
+    const notificationsList = document.getElementById("notifications-list");
+    const clearNotificationsBtn = document.getElementById("clear-notifications");
+
+    function renderNotifications() {
+        if (!notificationsList) return;
+        notificationsList.innerHTML = "";
+        if (notifications.length === 0) {
+            notificationsList.innerHTML = "<p class='text-gray-500'>No new notifications.</p>";
+            return;
+        }
+        notifications.forEach(n => {
+            const div = document.createElement("div");
+            div.className = "border-l-4 border-yellow-500 bg-yellow-50 p-3 rounded text-sm";
+            div.innerHTML = `
+                <strong class="text-yellow-800">${n.timestamp}</strong><br>
+                ${n.message}
+            `;
+            notificationsList.appendChild(div);
+        });
+    }
+
+    if(clearNotificationsBtn) {
+        clearNotificationsBtn.addEventListener("click", () => {
+            if(confirm("Are you sure you want to clear all notifications?")) {
+                notifications.length = 0;
+                renderNotifications();
+            }
+        });
+    }
+
+
+    // INITIAL RENDER
+    renderUsers();
+    renderAnnouncements();
+    refreshAdminRequests();
+    refreshLogs();
+    renderNotifications();
+  </script>
+</body>
+</html>
